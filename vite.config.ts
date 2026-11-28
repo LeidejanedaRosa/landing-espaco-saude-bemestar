@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       setupFiles: ['src/test/setup.ts'],
-      include: ['src/**/*.test.{ts,tsx}'],
+      include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
       // O padrão é 5s. Com a máquina ocupada, os testes que clicam em várias abas passam disso
       // sem haver defeito, e o push é barrado.
       testTimeout: 15_000,
