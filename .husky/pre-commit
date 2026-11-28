@@ -1,4 +1,4 @@
-npx lint-staged
+pnpm exec lint-staged
 
 if ! command -v gitleaks >/dev/null 2>&1; then
   echo "gitleaks não encontrado. Instale: https://github.com/gitleaks/gitleaks#installing"
