@@ -21,7 +21,7 @@ export default defineConfig({
   },
   // O e2e roda contra o build de produção (com prerender), não contra o servidor de dev.
   webServer: {
-    command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+    command: `pnpm run build && pnpm run preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !isCI,
     timeout: 120_000

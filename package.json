@@ -5,13 +5,15 @@
   "type": "module",
   "description": "Landing page do Luiza — Espaço Saúde e Bem-estar (pilates clínico e fisioterapia)",
   "engines": {
-    "node": ">=24"
+    "node": ">=24",
+    "pnpm": ">=9.0.0"
   },
+  "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "pnpm run type-check && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -19,7 +21,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "e2e": "playwright test",
+    "test:e2e": "playwright test",
     "og-image": "node scripts/og-image.mjs",
     "prepare": "husky"
   },

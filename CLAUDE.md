@@ -584,7 +584,7 @@ src/shared/seo/seo.ts ──┬─ tags do <head>: canonical, Open Graph, favico
   - A imagem de compartilhamento (1200 × 630) é uma arte própria, e não um print do site: no
     tamanho do cartão do WhatsApp, o texto pequeno de um print fica ilegível. O desenho está
     em `design/og-image.html` (fundo `olive-deep`, o símbolo do logo com o nome, o título do
-    hero em letra grande, um selo e a boneca dentro do arco dourado) e `npm run og-image` gera
+    hero em letra grande, um selo e a boneca dentro do arco dourado) e `pnpm run og-image` gera
     o arquivo. **O título e o nome se repetem ali: mudou o hero ou o nome, mudar na arte e
     gerar de novo.** A imagem fica versionada; o build não a gera.
 - Seção nova não muda o sitemap: a landing é uma página só.
@@ -624,7 +624,7 @@ Os cabeçalhos de segurança ficam em `vercel.json`: é a Vercel que os envia, e
   casos são tratados onde acontecem.
 - No código: `ErrorBoundary` (`src/shared/ui`) é genérico e recebe a tela de erro pela prop
   `fallback`; a tela em si é `ErrorFallback` (`src/components`). Durante o build o Error
-  Boundary não atua: erro na renderização quebra o `npm run build`, o que é o desejado.
+  Boundary não atua: erro na renderização quebra o `pnpm run build`, o que é o desejado.
 
 ## Contato
 
@@ -788,4 +788,4 @@ pose de movimento de pilates ou alongamento; fundo transparente; sem texto.
   dentro de `useEffect` ou de handlers.
 - **TypeScript 6 e ESLint 9 são intencionais** ([decisão 0003](docs/decisoes/0003-versoes-e-ferramentas-de-ci.md)).
   Não atualizar para a versão seguinte sem checar os plugins.
-- O e2e roda contra o build de produção; mudança que só funciona no `npm run dev` não passa.
+- O e2e roda contra o build de produção; mudança que só funciona no `pnpm run dev` não passa.
