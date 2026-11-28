@@ -13,7 +13,7 @@ const app = (
 );
 
 // No build, o HTML já vem pronto dentro do #root (prerender) e o React só "assume" o que
-// existe (hydrate). No `npm run dev` o #root vem vazio, então é preciso renderizar do zero.
+// existe (hydrate). No `pnpm run dev` o #root vem vazio, então é preciso renderizar do zero.
 if (container.firstElementChild) {
   hydrateRoot(container, app);
 } else {

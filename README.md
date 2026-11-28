@@ -8,29 +8,30 @@ Landing page do studio de pilates clínico e fisioterapia da Luiza.
 
 ## Como rodar
 
-Pré-requisitos: Node 24 (`nvm use`) e [gitleaks](https://github.com/gitleaks/gitleaks#installing)
+Pré-requisitos: Node 24 (`nvm use`), pnpm (`corepack enable`: a versão vem do campo
+`packageManager` do `package.json`) e [gitleaks](https://github.com/gitleaks/gitleaks#installing)
 (usado no hook de pre-commit).
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env   # preencha os valores; sem eles, dev e build param com erro
-npm run dev
+pnpm run dev
 ```
 
 ## Scripts
 
-| Script              | O que faz                                                  |
-| ------------------- | ---------------------------------------------------------- |
-| `npm run dev`       | Servidor de desenvolvimento                                |
-| `npm run build`     | Checa tipos, gera o site em `dist/` e pré-renderiza o HTML |
-| `npm run preview`   | Serve o `dist/` localmente                                 |
-| `npm run lint`      | ESLint (inclui regras de acessibilidade e de hooks)        |
-| `npm run format`    | Formata com Prettier (`format:check` só verifica)          |
-| `npm run typecheck` | Checagem de tipos do TypeScript                            |
-| `npm run test`      | Testes unitários (`test:watch`, `test:coverage`)           |
-| `npm run e2e`       | Testes ponta a ponta no Chromium, Firefox e WebKit         |
+| Script                | O que faz                                                  |
+| --------------------- | ---------------------------------------------------------- |
+| `pnpm run dev`        | Servidor de desenvolvimento                                |
+| `pnpm run build`      | Checa tipos, gera o site em `dist/` e pré-renderiza o HTML |
+| `pnpm run preview`    | Serve o `dist/` localmente                                 |
+| `pnpm run lint`       | ESLint (inclui regras de acessibilidade e de hooks)        |
+| `pnpm run format`     | Formata com Prettier (`format:check` só verifica)          |
+| `pnpm run type-check` | Checagem de tipos do TypeScript                            |
+| `pnpm run test`       | Testes unitários (`test:watch`, `test:coverage`)           |
+| `pnpm run test:e2e`   | Testes ponta a ponta no Chromium, Firefox e WebKit         |
 
-Na primeira vez que rodar o e2e: `npx playwright install`.
+Na primeira vez que rodar o e2e: `pnpm exec playwright install`.
 
 ## Estrutura
 

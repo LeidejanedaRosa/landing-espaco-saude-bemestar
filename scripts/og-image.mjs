@@ -1,5 +1,5 @@
 // Gera public/og-image.jpg a partir da arte em design/og-image.html.
-// Roda sob demanda (`npm run og-image`), e não no build: a imagem fica versionada.
+// Roda sob demanda (`pnpm run og-image`), e não no build: a imagem fica versionada.
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
@@ -41,7 +41,7 @@ try {
       )
   ).map((font) => `${font.family} ${font.weight}`);
   if (missingFonts.length > 0) {
-    throw new Error(`Fontes não carregadas: ${missingFonts.join(', ')}. Rode npm ci.`);
+    throw new Error(`Fontes não carregadas: ${missingFonts.join(', ')}. Rode pnpm install.`);
   }
 
   await page.screenshot({ path: output, type: 'jpeg', quality: 90 });
