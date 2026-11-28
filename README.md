@@ -52,10 +52,12 @@ docs/             backlog, decisões, aprendizados e conteúdo
 
 ## Qualidade
 
-- **Local (Husky):** `pre-commit` roda lint-staged + gitleaks; `pre-push` roda lint, tipos,
-  testes com cobertura e e2e.
+- **Local (Husky):** `pre-commit` roda gitleaks, lint-staged e tipos; `commit-msg` valida a
+  mensagem com o commitlint (Conventional Commits); `pre-push` roda os testes unitários. Os e2e
+  ficam só no CI: um hook demorado derruba o push por SSH.
 - **CI (GitHub Actions):** lint, formatação, tipos, testes, build, e2e nos três motores,
-  `npm audit`, gitleaks, SonarCloud e Lighthouse (mínimo 90 em cada categoria). Roda em todo pull request
+  `pnpm audit`, gitleaks, SonarCloud e Lighthouse (mínimo 90 em cada categoria). O título do PR passa pelo commitlint,
+  porque vira a mensagem do merge commit. Roda em todo pull request
   e em push na `main` e na `feat/landing`.
 - **Fluxo:** cada mudança em uma branch própria, que entra na `feat/landing` por pull request.
 - **Deploy:** a Vercel publica a `main` e gera um preview para cada branch.
