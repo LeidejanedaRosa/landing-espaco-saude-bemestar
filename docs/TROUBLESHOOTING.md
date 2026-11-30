@@ -76,6 +76,10 @@ Com pnpm (desde o #58), os passos são:
    corrigida. Aí entra um `pnpm.overrides` no `package.json`, com o motivo no PR, como no
    `react-vite-template`. O `pnpm audit --fix` faz isso de forma automática, mas força a versão
    em todas as dependências que usam o pacote, então revise o que ele gravou.
+4. Com o override escrito à mão ou pelo `pnpm audit --fix`, rode `pnpm install`: o override só
+   entra no `pnpm-lock.yaml` assim. Sem isso, o `pnpm install --frozen-lockfile` do CI falha,
+   porque o lockfile não bate com o `package.json`. Rode o `pnpm audit --audit-level high` de novo
+   e commite o `package.json` e o `pnpm-lock.yaml` juntos.
 
 **Regra prática:** audit vermelho sem mudança de dependência é aviso novo, não regressão. Corrigir
 numa branch própria (`fix(deps)`), antes de seguir com o PR que estava parado.
