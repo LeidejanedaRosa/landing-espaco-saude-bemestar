@@ -1,6 +1,12 @@
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Cada chamada abre um processo Node com o commitlint: o teste de 72/73, que chama duas vezes, leva
+// menos de 1 s com a CPU livre e chegou a 11,7 s numa máquina carregada. Limite só deste arquivo; os
+// outros testes seguem com o geral do vite.config.ts. Ver docs/DECISIONS.md do react-vite-template
+// (2026-11-30).
+vi.setConfig({ testTimeout: 30_000 });
 
 const COMMITLINT = path.resolve('node_modules/.bin/commitlint');
 
