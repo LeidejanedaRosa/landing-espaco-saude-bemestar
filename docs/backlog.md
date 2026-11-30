@@ -18,6 +18,8 @@
 - [x] Tratamento de imagens no build (AVIF/WebP) e componente `Picture`
 - [x] `ErrorBoundary` na raiz do app, com saída para o WhatsApp
 - [x] `Container` em `shared/ui` (largura máxima de 80rem, fundo sempre de borda a borda)
+- [x] Ferramentas, CI e hooks iguais aos do `react-vite-template`: pnpm, CI, commitlint e
+      hooks (#56 a #60, [decisão 0008](decisoes/0008-padronizacao-com-o-template.md))
 
 ## Próximos passos
 
@@ -119,7 +121,7 @@ Relatório completo em [auditoria-2026-10.md](auditoria-2026-10.md). O que ficou
       verificação do resultado; o comportamento já é coberto pelo e2e
 - [ ] Classes com mais de 300 caracteres em `MedicalCare`, `Testimonials`, `Services` e `Hero`:
       decidir se vale quebrar em constantes com nome
-- [ ] `.coderabbit.yaml`, a partir do repositório-modelo `react-vite-template`
+- [x] `.coderabbit.yaml`, a partir do repositório-modelo `react-vite-template` (#59)
 - [ ] CI roda duas vezes quando há push na `feat/landing` com PR aberto para a `main`
 - [ ] Repetir o "teste dos testes" (defeitos injetados de propósito) nos próximos módulos
 - [ ] Lighthouse contra o endereço de produção
@@ -127,6 +129,13 @@ Relatório completo em [auditoria-2026-10.md](auditoria-2026-10.md). O que ficou
 
 ## Pendências técnicas
 
+- [ ] Rodar o `setup-github.mjs` com os 4 jobs do CI, o `Título do PR (Conventional Commits)` e a
+      Vercel como checks obrigatórios
+- [ ] SonarCloud: importar o projeto no site, desligar a "Automatic Analysis" e criar o segredo
+      `SONAR_TOKEN`
+- [ ] Teste instável `e2e/about.spec.ts` › "no celular (390px), a foto vem antes do texto":
+      falhou uma vez por 4 px no chromium, com a máquina sob carga; isolado passou 30 de 30.
+      Provável medição durante o `reveal-on-scroll`. Branch própria: `test/about-flaky`
 - [x] Cabeçalhos de segurança em `vercel.json` (auditoria de 2026-10-11)
 - [x] Auditoria publicada na `main` em 2026-10-13 (PR #48) e conferida em produção: os seis
       cabeçalhos chegam; `robots.txt`, `sitemap.xml`, favicon e imagem de compartilhamento

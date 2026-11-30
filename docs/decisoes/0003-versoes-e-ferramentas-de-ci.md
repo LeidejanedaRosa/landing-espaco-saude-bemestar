@@ -1,7 +1,7 @@
 # 0003 — Versões travadas por compatibilidade e Lighthouse fora do package.json
 
 - **Data:** 2026-10-05
-- **Status:** aceita
+- **Status:** aceita. A parte do Lighthouse foi substituída pela [decisão 0008](0008-padronizacao-com-o-template.md).
 
 ## Decisão
 
