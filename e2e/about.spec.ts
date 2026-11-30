@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { measureTogether } from './support/layout';
 
 function about(page: Page) {
   const section = page.locator('#sobre');
@@ -61,11 +62,10 @@ test.describe('seção Sobre a Luiza', () => {
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
       );
-      const photoBox = await photo.boundingBox();
-      const introBox = await intro.boundingBox();
+      const [photoBox, introBox] = await measureTogether(photo, intro);
 
       expect(overflow).toBe(0);
-      expect((photoBox?.y ?? 0) + (photoBox?.height ?? 0)).toBeLessThanOrEqual(introBox?.y ?? 0);
+      expect(photoBox.y + photoBox.height).toBeLessThanOrEqual(introBox.y);
     });
   }
 
