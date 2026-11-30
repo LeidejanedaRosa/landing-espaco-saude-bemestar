@@ -10,6 +10,42 @@ arquitetura, a entrada aponta para ela em [decisoes/](decisoes/).
 
 ---
 
+## E2E de posição falha raramente por 32 px logo depois de rolar
+
+**Data:** 2026-11-30
+
+**Sintoma:** `about.spec.ts` › "no celular (390px), a foto vem antes do texto" falhou uma vez no
+chromium, com a máquina sob carga (load average de 8 a 10): `Expected: <= 537.265625`,
+`Received: 541.265625`. Isolado, o teste passou 30 de 30.
+
+**Causa raiz:** o `reveal-on-scroll` desloca o conteúdo da seção em `2rem` (32 px) até ela entrar
+na tela, e a animação é ligada à rolagem. Logo depois do `scrollIntoViewIfNeeded`, o navegador só
+recalcula a animação no quadro seguinte. O teste media a foto e o texto em duas chamadas
+seguidas a `boundingBox()`, e um quadro caiu entre elas: a foto foi medida ainda deslocada
+(541,27) e o texto já no lugar (537,27). Os números da falha são exatamente os medidos antes e
+depois do quadro.
+
+Duas hipóteses foram testadas e refutadas antes: rolagem suave ainda em andamento e fonte
+carregando entre as medições.
+
+**Solução:** `measureTogether` (`e2e/support/layout.ts`) mede todos os elementos numa única
+chamada ao navegador. Como foto e texto estão no mesmo Container, eles se deslocam juntos, e a
+ordem entre eles é a mesma em qualquer momento da animação. Esperar a animação terminar não
+resolveria: se a seção entra só em parte na tela, ela fica parada no meio.
+
+Os outros testes que rolam a página e depois comparam posições passaram a usar o mesmo
+utilitário: `methodology.spec.ts`, `footer.spec.ts` e `studio.spec.ts`. Os de `services.spec.ts` e
+`medical-care.spec.ts` comparam posições sem rolar, e sem rolagem a animação não muda entre as
+medições, então ficaram como estavam. Cada teste alterado foi conferido com o defeito que ele
+deve pegar, introduzido de propósito no componente.
+
+**Regra prática:** para comparar a posição de dois elementos, medir os dois juntos com
+`measureTogether`, nunca com dois `boundingBox()` seguidos. Para reproduzir uma falha rara,
+force a condição (aqui, medir antes e depois de um `requestAnimationFrame`) em vez de esperar
+ela acontecer de novo.
+
+---
+
 ## Lighthouse local reprova performance, e o CI aprova
 
 **Data:** 2026-11-28
