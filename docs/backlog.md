@@ -6,7 +6,7 @@
 - [x] Esqueleto React + Vite + TypeScript + Tailwind 4 com prerender
 - [x] ESLint (a11y + hooks), Prettier e configurações do VS Code
 - [x] Vitest + Testing Library e Playwright (chromium, firefox, webkit) com axe
-- [x] Husky (pre-commit e pre-push), lint-staged e gitleaks
+- [x] Husky (pre-commit, commit-msg e pre-push), lint-staged, gitleaks e commitlint
 - [x] CI no GitHub Actions com Lighthouse
 - [x] Documentação base
 - [x] `CLAUDE.md` do projeto
