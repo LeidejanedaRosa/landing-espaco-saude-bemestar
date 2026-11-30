@@ -63,8 +63,19 @@ severidade alta.
 todo dia. O lockfile era o mesmo, mas os avisos novos tinham sido publicados depois do último CI
 verde.
 
-**Solução:** `npm audit fix` sem `--force` (#57). Ele só sobe versões dentro das faixas do
-`package.json`, então muda o lockfile sem trocar nenhuma versão maior.
+**Solução:** na época o projeto ainda usava npm, e a correção foi `npm audit fix` sem `--force`
+(#57). Ele só sobe versões dentro das faixas do `package.json`, então muda o lockfile sem trocar
+nenhuma versão maior.
+
+Com pnpm (desde o #58), os passos são:
+
+1. `pnpm update <pacote>` para cada pacote do aviso. Ele sobe dentro das faixas, inclusive em
+   dependência indireta, e só muda o `pnpm-lock.yaml`. É o equivalente ao `npm audit fix`.
+2. `pnpm audit --audit-level high` de novo.
+3. Se ainda sobrar aviso, é porque a faixa pedida por alguma dependência não alcança a versão
+   corrigida. Aí entra um `pnpm.overrides` no `package.json`, com o motivo no PR, como no
+   `react-vite-template`. O `pnpm audit --fix` faz isso de forma automática, mas força a versão
+   em todas as dependências que usam o pacote, então revise o que ele gravou.
 
 **Regra prática:** audit vermelho sem mudança de dependência é aviso novo, não regressão. Corrigir
 numa branch própria (`fix(deps)`), antes de seguir com o PR que estava parado.
