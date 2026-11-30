@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { measureTogether } from './support/layout';
 
 test.describe('rodapé', () => {
   test('fecha a página em verde-oliva, com texto claro, de borda a borda', async ({ page }) => {
@@ -130,9 +131,8 @@ test.describe('rodapé', () => {
 
       expect(indent).toBeCloseTo(2.57, 1);
       expect(lines).toBe(1);
-      expect((await second.boundingBox())?.y ?? 0).toBeGreaterThan(
-        (await first.boundingBox())?.y ?? 0
-      );
+      const [firstBox, secondBox] = await measureTogether(first, second);
+      expect(secondBox.y).toBeGreaterThan(firstBox.y);
     }
   });
 

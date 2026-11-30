@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { measureTogether } from './support/layout';
 
 const EQUIPMENT = ['Bicicleta', 'Reformer', 'Cadillac', 'Barrel', 'Chair'];
 
@@ -183,17 +184,19 @@ test.describe('seção Studio', () => {
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
       );
-      const nextBox = await next.boundingBox();
-      const slidesBox = await scroller.boundingBox();
-      const image = await section.getByRole('img', { name: /bicicleta/i }).boundingBox();
-      const heading = await slide('Bicicleta').boundingBox();
+      const [nextBox, slidesBox, image, heading] = await measureTogether(
+        next,
+        scroller,
+        section.getByRole('img', { name: /bicicleta/i }),
+        slide('Bicicleta')
+      );
 
       expect(overflow).toBe(0);
       await expect(previous).toBeInViewport({ ratio: 1 });
       await expect(next).toBeInViewport({ ratio: 1 });
-      expect((nextBox?.y ?? 0) + (nextBox?.height ?? 0)).toBeLessThanOrEqual(slidesBox?.y ?? 0);
+      expect(nextBox.y + nextBox.height).toBeLessThanOrEqual(slidesBox.y);
       // no celular, o desenho vem em cima do texto
-      expect((image?.y ?? 0) + (image?.height ?? 0)).toBeLessThanOrEqual(heading?.y ?? 0);
+      expect(image.y + image.height).toBeLessThanOrEqual(heading.y);
     });
   }
 
