@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { measureTogether } from './support/layout';
 
 // Área útil do navegador em notebook, desktop e tablet. No celular a seção cresce: as quatro
 // etapas, com o texto aprovado, não cabem em uma tela pequena.
@@ -53,12 +54,11 @@ test.describe('seção Metodologia', () => {
     const { section, illustration, commitment } = methodology(page);
     await section.scrollIntoViewIfNeeded();
 
-    const image = await illustration.boundingBox();
-    const title = await page
-      .getByRole('heading', { level: 2, name: /técnica científica/i })
-      .boundingBox();
-    const box = await commitment.boundingBox();
-    if (!image || !title || !box) throw new Error('seção incompleta');
+    const [image, title, box] = await measureTogether(
+      illustration,
+      page.getByRole('heading', { level: 2, name: /técnica científica/i }),
+      commitment
+    );
 
     expect(image.height).toBeGreaterThanOrEqual(box.y + box.height - title.y - 1);
     expect(image.height).toBeGreaterThanOrEqual(320);

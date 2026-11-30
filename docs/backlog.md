@@ -133,9 +133,9 @@ Relatório completo em [auditoria-2026-10.md](auditoria-2026-10.md). O que ficou
       Vercel como checks obrigatórios
 - [ ] SonarCloud: importar o projeto no site, desligar a "Automatic Analysis" e criar o segredo
       `SONAR_TOKEN`
-- [ ] Teste instável `e2e/about.spec.ts` › "no celular (390px), a foto vem antes do texto":
-      falhou uma vez por 4 px no chromium, com a máquina sob carga; isolado passou 30 de 30.
-      Provável medição durante o `reveal-on-scroll`. Branch própria: `test/about-flaky`
+- [x] Teste instável `e2e/about.spec.ts` (390px): medição antes e depois de um quadro do
+      `reveal-on-scroll`; agora mede foto e texto juntos com `measureTogether`
+      (ver TROUBLESHOOTING)
 - [x] Cabeçalhos de segurança em `vercel.json` (auditoria de 2026-10-11)
 - [x] Auditoria publicada na `main` em 2026-10-13 (PR #48) e conferida em produção: os seis
       cabeçalhos chegam; `robots.txt`, `sitemap.xml`, favicon e imagem de compartilhamento

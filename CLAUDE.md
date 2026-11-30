@@ -65,8 +65,10 @@ Cada sub-branch entra na `feat/landing` por PR, nunca por merge local.
 6. Depois do merge: `git switch feat/landing && git pull`, e só então criar a próxima branch.
 
 A `main` e a `feat/landing` são protegidas por ruleset: sem push direto, merge só por PR,
-só por merge commit e só com os quatro jobs do CI e a Vercel em verde. Job novo ou renomeado
-no CI exige rodar de novo o script `setup-github.mjs` do `react-vite-template`.
+só por merge commit e só com seis checks em verde: os quatro jobs do CI, o título do PR
+(`Título do PR (Conventional Commits)`) e a Vercel. A mensagem do merge commit é o título do PR.
+Job novo ou renomeado no CI exige rodar de novo o script `setup-github.mjs` do
+`react-vite-template`.
 
 O SonarCloud roda dentro do job "Lint, tipos, testes e build" e reprova o CI se o quality gate
 falhar. Sem o segredo `SONAR_TOKEN`, a análise é pulada.
@@ -220,6 +222,7 @@ Toda seção depois do hero usa a casca `Section` e o cabeçalho `SectionHeading
   | ramos claros nos cantos de uma seção                 | `CornerFronds` (`src/shared/ui`)     |
   | contorno das formas orgânicas atrás de foto e figura | `ORGANIC_SHAPE` (`src/shared/ui`)    |
   | esperar a rolagem terminar, no e2e                   | `e2e/support/scroll.ts`              |
+  | medir dois elementos no mesmo instante, no e2e       | `e2e/support/layout.ts`              |
 
   As formas orgânicas compartilham só o contorno: posição, cor e animação mudam em cada seção,
   e um componente único precisaria de tantas opções que seria pior que a repetição.
