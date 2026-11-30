@@ -66,5 +66,6 @@ docs/             backlog, decisões, aprendizados e conteúdo
 
 - [Backlog](docs/backlog.md)
 - [Decisões de arquitetura](docs/decisoes/)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Aprendizados](docs/aprendizados.md)
 - [Conteúdo da landing](docs/conteudo.md)

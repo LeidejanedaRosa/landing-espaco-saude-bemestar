@@ -9,7 +9,8 @@ deste projeto. Onde houver conflito, vale este.
 - Textos da landing: [docs/conteudo.md](docs/conteudo.md) — não inventar texto. **Os textos da
   landing antiga (branch `main`) foram aprovados pela cliente e têm prioridade**; os da versão
   da Emergent só entram onde a `main` não tem texto, e ficam marcados para revisão
-- Decisões: [docs/decisoes/](docs/decisoes/) · Backlog: [docs/backlog.md](docs/backlog.md)
+- Decisões: [docs/decisoes/](docs/decisoes/) · Backlog: [docs/backlog.md](docs/backlog.md) ·
+  Problemas já resolvidos: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)
 
 ## Fluxo de trabalho
 
