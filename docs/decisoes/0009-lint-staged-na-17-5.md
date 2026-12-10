@@ -20,7 +20,8 @@ commit com src/a.ts  +  o editor salva o README.md durante o hook
 ## Decisão
 
 Fixar `"lint-staged": "~17.5.1"`, igual ao template e aos outros repositórios. O til deixa entrar
-só correções da 17.5. O Dependabot ignora as versões `>=17.6.0`, como no template.
+só correções da 17.5, e é ele que impede a 17.6 de ser escolhida. O projeto ainda não tem
+`dependabot.yml`; quando tiver, ele ignora as versões `>=17.6.0`, como no template.
 
 ## Alternativas consideradas
 
